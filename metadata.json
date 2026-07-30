@@ -1,0 +1,6 @@
+{
+  "name": "Hospic - Healthcare Template",
+  "description": "Healthcare landing page template featuring exceptional care hero section and committed medical care about section.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
