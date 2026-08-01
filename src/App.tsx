@@ -1,31 +1,80 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
 import { ChevronDown, ArrowUpRight, Menu, X, Plus, Check, Phone, MapPin } from 'lucide-react';
 
-// Image paths served statically from the root public folder (e.g., /imagename.jpg)
-const heroDoctorBg = '/hero_doctor_bg_1785404296988.jpg';
-const aboutDoctorConsult = '/about_doctor_consult_1785404313297.jpg';
-const aboutScrubsTablet = '/about_scrubs_tablet_1785404329237.jpg';
-const miniDoctorAvatar = '/mini_doctor_portrait_1785404343005.jpg';
-const serviceEmergency = '/service_emergency_1785404559742.jpg';
-const serviceMedicine = '/service_medicine_1785404572406.jpg';
-const serviceWomen = '/service_women_1785404584376.jpg';
-const serviceDiagnostic = '/service_diagnostic_1785404596535.jpg';
-const whyChooseUsBanner = '/why_choose_us_banner_1785404773281.jpg';
-const deptCardiology = '/dept_cardiology_1785404925531.jpg';
-const deptNeurology = '/dept_neurology_1785404939288.jpg';
-const deptRadiology = '/dept_radiology_1785404954124.jpg';
-const deptOrthopedics = '/dept_orthopedics_1785404966468.jpg';
-const avatarBrian = '/avatar_brian_1785405251417.jpg';
-const avatarMelissa = '/avatar_melissa_1785405268195.jpg';
-const avatarDaniel = '/avatar_daniel_1785405283815.jpg';
-const avatarSophie = '/avatar_sophie_1785405300979.jpg';
-const docDavidAnderson = '/doc_david_anderson_1785405453491.jpg';
-const docCharlesMorgan = '/doc_charles_morgan_1785405466473.jpg';
-const docMarkSullivan = '/doc_mark_sullivan_1785405477852.jpg';
-const docStevenClark = '/doc_steven_clark_1785405489174.jpg';
-const docKevinTurner = '/doc_kevin_turner_1785405506429.jpg';
-const docAlexRivera = '/doc_alex_rivera_1785405517537.jpg';
-const ctaDoctorBanner = '/cta_doctor_banner_1785405728131.jpg';
+// Typewriter Effect Component
+const TypewriterText = ({
+  text,
+  delay = 0,
+  speed = 40,
+  className = ""
+}: {
+  text: string;
+  delay?: number;
+  speed?: number;
+  className?: string;
+}) => {
+  const [displayedText, setDisplayedText] = useState("");
+  const [isDone, setIsDone] = useState(false);
+
+  useEffect(() => {
+    let timeoutId: NodeJS.Timeout;
+    const startTimeout = setTimeout(() => {
+      let currentIndex = 0;
+      const intervalId = setInterval(() => {
+        if (currentIndex < text.length) {
+          setDisplayedText(text.slice(0, currentIndex + 1));
+          currentIndex++;
+        } else {
+          setIsDone(true);
+          clearInterval(intervalId);
+        }
+      }, speed);
+      return () => clearInterval(intervalId);
+    }, delay);
+
+    return () => clearTimeout(startTimeout);
+  }, [text, delay, speed]);
+
+  return (
+    <span className={className}>
+      {displayedText}
+      {!isDone && (
+        <motion.span
+          animate={{ opacity: [1, 0] }}
+          transition={{ repeat: Infinity, duration: 0.5, ease: "easeInOut" }}
+          className="inline-block ml-1 w-[3px] h-[0.85em] bg-[#1d70f5] align-middle rounded-full"
+        />
+      )}
+    </span>
+  );
+};
+
+// Image assets imported from generated assets
+import heroDoctorBg from './assets/images/hero_doctor_bg_1785404296988.jpg';
+import aboutDoctorConsult from './assets/images/about_doctor_consult_1785404313297.jpg';
+import aboutScrubsTablet from './assets/images/about_scrubs_tablet_1785404329237.jpg';
+import miniDoctorAvatar from './assets/images/mini_doctor_portrait_1785404343005.jpg';
+import serviceEmergency from './assets/images/service_emergency_1785404559742.jpg';
+import serviceMedicine from './assets/images/service_medicine_1785404572406.jpg';
+import serviceWomen from './assets/images/service_women_1785404584376.jpg';
+import serviceDiagnostic from './assets/images/service_diagnostic_1785404596535.jpg';
+import whyChooseUsBanner from './assets/images/why_choose_us_banner_1785404773281.jpg';
+import deptCardiology from './assets/images/dept_cardiology_1785404925531.jpg';
+import deptNeurology from './assets/images/dept_neurology_1785404939288.jpg';
+import deptRadiology from './assets/images/dept_radiology_1785404954124.jpg';
+import deptOrthopedics from './assets/images/dept_orthopedics_1785404966468.jpg';
+import avatarBrian from './assets/images/avatar_brian_1785405251417.jpg';
+import avatarMelissa from './assets/images/avatar_melissa_1785405268195.jpg';
+import avatarDaniel from './assets/images/avatar_daniel_1785405283815.jpg';
+import avatarSophie from './assets/images/avatar_sophie_1785405300979.jpg';
+import docDavidAnderson from './assets/images/doc_david_anderson_1785405453491.jpg';
+import docCharlesMorgan from './assets/images/doc_charles_morgan_1785405466473.jpg';
+import docMarkSullivan from './assets/images/doc_mark_sullivan_1785405477852.jpg';
+import docStevenClark from './assets/images/doc_steven_clark_1785405489174.jpg';
+import docKevinTurner from './assets/images/doc_kevin_turner_1785405506429.jpg';
+import docAlexRivera from './assets/images/doc_alex_rivera_1785405517537.jpg';
+import ctaDoctorBanner from './assets/images/cta_doctor_banner_1785405728131.jpg';
 
 // Custom Hospic Logo Icon matching screenshot 1
 const HospicLogoIcon = () => (
@@ -287,18 +336,22 @@ export default function App() {
 
             {/* Find Doctors Action Button */}
             <div className="hidden md:flex items-center">
-              <button className="bg-[#1d70f5] hover:bg-[#155bd6] text-white font-medium pl-6 pr-2 py-2.5 rounded-full flex items-center gap-3 transition-all duration-200 shadow-lg shadow-blue-600/20 cursor-pointer group">
+              <motion.button
+                whileHover={{ scale: 1.05, y: -2 }}
+                whileTap={{ scale: 0.95 }}
+                className="bg-[#1d70f5] hover:bg-[#155bd6] text-white font-medium pl-6 pr-2 py-2.5 rounded-full flex items-center gap-3 transition-colors shadow-lg shadow-blue-600/20 cursor-pointer group"
+              >
                 <span className="text-sm font-medium">Find Doctors</span>
                 <div className="w-7 h-7 rounded-full bg-white text-[#1d70f5] flex items-center justify-center transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                   <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
                 </div>
-              </button>
+              </motion.button>
             </div>
 
             {/* Mobile Menu Toggle Button */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden text-white p-2 rounded-lg bg-white/10 hover:bg-white/20"
+              className="md:hidden text-white p-2 rounded-lg bg-white/10 hover:bg-white/20 cursor-pointer"
               aria-label="Toggle Navigation Menu"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -306,26 +359,44 @@ export default function App() {
           </div>
 
           {/* Mobile Menu Dropdown */}
-          {mobileMenuOpen && (
-            <div className="md:hidden mt-4 bg-[#141e2e]/95 backdrop-blur-lg border border-white/10 rounded-2xl p-5 flex flex-col gap-4 text-white z-50">
-              <a href="#home" className="text-lg font-semibold" onClick={() => setMobileMenuOpen(false)}>Home</a>
-              <a href="#about" className="text-slate-300" onClick={() => setMobileMenuOpen(false)}>About</a>
-              <a href="#departments" className="text-slate-300" onClick={() => setMobileMenuOpen(false)}>Departments</a>
-              <a href="#pricing" className="text-slate-300" onClick={() => setMobileMenuOpen(false)}>Pricing</a>
-              <a href="#blog" className="text-slate-300" onClick={() => setMobileMenuOpen(false)}>Blog</a>
-              <button className="bg-[#1d70f5] text-white font-medium py-3 rounded-full flex items-center justify-center gap-2 mt-2">
-                <span>Find Doctors</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </button>
-            </div>
-          )}
+          <AnimatePresence>
+            {mobileMenuOpen && (
+              <motion.div
+                initial={{ opacity: 0, y: -15, scale: 0.95 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -15, scale: 0.95 }}
+                transition={{ duration: 0.2 }}
+                className="md:hidden mt-4 bg-[#141e2e]/95 backdrop-blur-lg border border-white/10 rounded-2xl p-5 flex flex-col gap-4 text-white z-50 shadow-2xl"
+              >
+                <a href="#home" className="text-lg font-semibold" onClick={() => setMobileMenuOpen(false)}>Home</a>
+                <a href="#about" className="text-slate-300" onClick={() => setMobileMenuOpen(false)}>About</a>
+                <a href="#departments" className="text-slate-300" onClick={() => setMobileMenuOpen(false)}>Departments</a>
+                <a href="#pricing" className="text-slate-300" onClick={() => setMobileMenuOpen(false)}>Pricing</a>
+                <a href="#blog" className="text-slate-300" onClick={() => setMobileMenuOpen(false)}>Blog</a>
+                <button className="bg-[#1d70f5] text-white font-medium py-3 rounded-full flex items-center justify-center gap-2 mt-2 cursor-pointer">
+                  <span>Find Doctors</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </button>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </header>
 
         {/* 1.2 HERO MAIN CONTENT AREA */}
         <div className="relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-12 pt-12 pb-24 lg:pt-20 lg:pb-32 my-auto">
-          <div className="max-w-2xl">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            className="max-w-2xl"
+          >
             {/* Rating Widget */}
-            <div className="flex items-center gap-3 mb-6">
+            <motion.div
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ delay: 0.1, type: "spring", stiffness: 300, damping: 20 }}
+              className="flex items-center gap-3 mb-6"
+            >
               {/* Overlapping Avatars */}
               <div className="flex -space-x-2.5">
                 <img
@@ -350,37 +421,77 @@ export default function App() {
 
               {/* Rating Text */}
               <div className="flex flex-col">
-                <span className="text-white font-bold text-sm leading-tight">4.9/5 Rating</span>
+                <span className="text-white font-bold text-sm leading-tight flex items-center gap-1.5">
+                  <span>4.9/5 Rating</span>
+                  <motion.span
+                    animate={{ scale: [1, 1.25, 1] }}
+                    transition={{ repeat: Infinity, duration: 2.5, ease: "easeInOut" }}
+                    className="w-2 h-2 rounded-full bg-emerald-400 inline-block shadow-sm shadow-emerald-400/50"
+                  />
+                </span>
                 <span className="text-slate-300 text-xs font-normal">2k Client in the World</span>
               </div>
-            </div>
+            </motion.div>
 
-            {/* Main Headline */}
+            {/* Main Headline with Typewriter */}
             <h1 className="text-5xl sm:text-6xl lg:text-[4.75rem] font-bold text-white tracking-tight leading-[1.06] mb-6">
-              Exceptional care <br />
-              Better health
+              <TypewriterText text="Exceptional care" speed={45} /> <br />
+              <motion.span
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.8, duration: 0.5 }}
+              >
+                Better health
+              </motion.span>
             </h1>
 
             {/* Sub-description */}
-            <p className="text-slate-300 text-base sm:text-lg leading-relaxed max-w-lg mb-9 font-normal">
+            <motion.p
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.3, duration: 0.5 }}
+              className="text-slate-300 text-base sm:text-lg leading-relaxed max-w-lg mb-9 font-normal"
+            >
               Experience trusted healthcare delivered by skilled physicians, advanced diagnostic technology.
-            </p>
+            </motion.p>
 
             {/* Book An Appointment Button */}
-            <div>
-              <button className="bg-[#1d70f5] hover:bg-[#155bd6] text-white font-medium pl-7 pr-2.5 py-3 rounded-full inline-flex items-center gap-4 transition-all duration-200 shadow-xl shadow-blue-600/25 cursor-pointer group text-base">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.4, type: "spring", stiffness: 300, damping: 20 }}
+            >
+              <motion.button
+                whileHover={{ scale: 1.04, y: -2 }}
+                whileTap={{ scale: 0.96 }}
+                onClick={() => {
+                  const appointmentEl = document.getElementById('appointment');
+                  if (appointmentEl) appointmentEl.scrollIntoView({ behavior: 'smooth' });
+                }}
+                className="bg-[#1d70f5] hover:bg-[#155bd6] text-white font-medium pl-7 pr-2.5 py-3 rounded-full inline-flex items-center gap-4 transition-colors shadow-xl shadow-blue-600/25 cursor-pointer group text-base"
+              >
                 <span className="font-semibold">Book An Appointment</span>
                 <div className="w-8 h-8 rounded-full bg-white text-[#1d70f5] flex items-center justify-center transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                   <ArrowUpRight className="w-5 h-5 stroke-[2.5]" />
                 </div>
-              </button>
-            </div>
-          </div>
+              </motion.button>
+            </motion.div>
+          </motion.div>
         </div>
 
-        {/* 1.3 HERO FLOATING APPOINTMENT CARD (Bottom Right Overlay) */}
-        <div className="absolute bottom-6 right-6 lg:bottom-12 lg:right-12 z-20 hidden sm:block">
-          <div className="bg-white/15 backdrop-blur-md border border-white/20 p-3.5 rounded-2xl flex items-center gap-4 shadow-2xl text-white max-w-xs">
+        {/* 1.3 HERO FLOATING APPOINTMENT CARD (Bottom Right Overlay with Gentle Floating Motion) */}
+        <motion.div
+          initial={{ opacity: 0, x: 30, scale: 0.9 }}
+          animate={{ opacity: 1, x: 0, scale: 1 }}
+          transition={{ delay: 0.6, type: "spring", stiffness: 250, damping: 20 }}
+          className="absolute bottom-6 right-6 lg:bottom-12 lg:right-12 z-20 hidden sm:block"
+        >
+          <motion.div
+            animate={{ y: [0, -7, 0] }}
+            transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
+            whileHover={{ scale: 1.03 }}
+            className="bg-white/15 backdrop-blur-md border border-white/20 p-3.5 rounded-2xl flex items-center gap-4 shadow-2xl text-white max-w-xs cursor-pointer"
+          >
             <img
               src={miniDoctorAvatar}
               alt="Doctor portrait"
@@ -389,28 +500,45 @@ export default function App() {
             />
             <div className="flex flex-col gap-1.5">
               <span className="font-semibold text-sm text-white leading-tight">Book Appointment</span>
-              <button className="bg-white hover:bg-slate-100 text-[#1d70f5] text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-1.5 transition-colors self-start shadow-sm">
+              <motion.button
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                onClick={() => {
+                  const appointmentEl = document.getElementById('appointment');
+                  if (appointmentEl) appointmentEl.scrollIntoView({ behavior: 'smooth' });
+                }}
+                className="bg-white hover:bg-slate-100 text-[#1d70f5] text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-1.5 transition-colors self-start shadow-sm cursor-pointer"
+              >
                 <span>Book Now</span>
                 <ArrowUpRight className="w-3.5 h-3.5 stroke-[2.5]" />
-              </button>
+              </motion.button>
             </div>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       </section>
 
       {/* ========================================================================= */}
       {/* SECTION 2: ABOUT SECTION                                                  */}
       {/* ========================================================================= */}
-      <section id="about" className="bg-[#f6f7f9] text-slate-900 py-20 lg:py-28 px-6 lg:px-12 relative">
+      <section id="about" className="bg-[#f6f7f9] text-slate-900 py-20 lg:py-28 px-6 lg:px-12 relative overflow-hidden">
         <div className="max-w-7xl mx-auto">
           {/* Top Header Row */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-16 lg:mb-20">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.5 }}
+            className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-16 lg:mb-20"
+          >
             {/* Top Left Badge */}
             <div className="lg:col-span-3">
-              <div className="inline-flex items-center gap-2 border border-slate-300 bg-white px-3.5 py-1.5 rounded-md text-xs font-medium text-slate-800 shadow-xs">
+              <motion.div
+                whileHover={{ scale: 1.05 }}
+                className="inline-flex items-center gap-2 border border-slate-300 bg-white px-3.5 py-1.5 rounded-md text-xs font-medium text-slate-800 shadow-xs cursor-default"
+              >
                 <MedicalCrossIcon />
                 <span>About Us</span>
-              </div>
+              </motion.div>
             </div>
 
             {/* Top Right Main Headline & Button */}
@@ -421,42 +549,70 @@ export default function App() {
 
               {/* About Us Button */}
               <div className="mt-8">
-                <button className="bg-[#e9ecef] hover:bg-[#dee2e6] text-[#121a24] font-medium pl-6 pr-2 py-2 rounded-full inline-flex items-center gap-3.5 transition-colors text-sm border border-slate-300/60 cursor-pointer group">
+                <motion.button
+                  whileHover={{ scale: 1.05, y: -2 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="bg-[#e9ecef] hover:bg-[#dee2e6] text-[#121a24] font-medium pl-6 pr-2 py-2 rounded-full inline-flex items-center gap-3.5 transition-colors text-sm border border-slate-300/60 cursor-pointer group"
+                >
                   <span className="font-semibold text-slate-800">About Us</span>
                   <div className="w-7 h-7 rounded-full bg-[#1d70f5] text-white flex items-center justify-center transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                     <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
                   </div>
-                </button>
+                </motion.button>
               </div>
             </div>
-          </div>
+          </motion.div>
 
           {/* Main Grid: 2 Portrait Images + Right Side Stats */}
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8 items-stretch">
             {/* Image 1: Doctor Consultation */}
-            <div className="md:col-span-4 rounded-3xl overflow-hidden shadow-sm aspect-[4/5] min-h-[380px] sm:min-h-[440px] relative group bg-slate-200">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              whileHover={{ y: -6, scale: 1.015 }}
+              className="md:col-span-4 rounded-3xl overflow-hidden shadow-sm aspect-[4/5] min-h-[380px] sm:min-h-[440px] relative group bg-slate-200 transition-all duration-300 cursor-pointer"
+            >
               <img
                 src={aboutDoctorConsult}
                 alt="Doctor talking to patient with tablet"
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
-            </div>
+            </motion.div>
 
             {/* Image 2: Scrubs & Tablet */}
-            <div className="md:col-span-4 rounded-3xl overflow-hidden shadow-sm aspect-[4/5] min-h-[380px] sm:min-h-[440px] relative group bg-slate-200">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+              whileHover={{ y: -6, scale: 1.015 }}
+              className="md:col-span-4 rounded-3xl overflow-hidden shadow-sm aspect-[4/5] min-h-[380px] sm:min-h-[440px] relative group bg-slate-200 transition-all duration-300 cursor-pointer"
+            >
               <img
                 src={aboutScrubsTablet}
                 alt="Doctor in scrubs showing tablet to patient"
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
-            </div>
+            </motion.div>
 
             {/* Stats Column */}
-            <div className="md:col-span-4 flex flex-col justify-center pl-0 md:pl-4 py-4">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.5, delay: 0.3 }}
+              className="md:col-span-4 flex flex-col justify-center pl-0 md:pl-4 py-4"
+            >
               {/* Stat 1 */}
-              <div className="py-4">
+              <motion.div
+                whileInView={{ scale: [0.85, 1.05, 1] }}
+                transition={{ duration: 0.5 }}
+                className="py-4"
+              >
                 <div className="text-5xl lg:text-6xl font-extrabold text-[#121a24] tracking-tight flex items-baseline gap-1">
                   <span>200</span>
                   <span className="text-[#1d70f5] font-bold">+</span>
@@ -464,13 +620,17 @@ export default function App() {
                 <p className="text-slate-500 font-medium text-sm sm:text-base mt-2">
                   Experienced Doctors
                 </p>
-              </div>
+              </motion.div>
 
               {/* Divider Line */}
               <div className="w-full h-[1px] bg-slate-300/70 my-4 lg:my-6" />
 
               {/* Stat 2 */}
-              <div className="py-4">
+              <motion.div
+                whileInView={{ scale: [0.85, 1.05, 1] }}
+                transition={{ duration: 0.5, delay: 0.1 }}
+                className="py-4"
+              >
                 <div className="text-5xl lg:text-6xl font-extrabold text-[#121a24] tracking-tight flex items-baseline gap-1">
                   <span>98</span>
                   <span className="text-[#1d70f5] font-bold">%</span>
@@ -478,21 +638,25 @@ export default function App() {
                 <p className="text-slate-500 font-medium text-sm sm:text-base mt-2">
                   Patient Satisfaction
                 </p>
-              </div>
+              </motion.div>
 
               {/* Divider Line */}
               <div className="w-full h-[1px] bg-slate-300/70 my-4 lg:my-6" />
 
               {/* Stat 3 */}
-              <div className="py-4">
+              <motion.div
+                whileInView={{ scale: [0.85, 1.05, 1] }}
+                transition={{ duration: 0.5, delay: 0.2 }}
+                className="py-4"
+              >
                 <div className="text-5xl lg:text-6xl font-extrabold text-[#121a24] tracking-tight">
                   24/7
                 </div>
                 <p className="text-slate-500 font-medium text-sm sm:text-base mt-2">
                   Emergency Care
                 </p>
-              </div>
-            </div>
+              </motion.div>
+            </motion.div>
           </div>
         </div>
       </section>
@@ -500,16 +664,25 @@ export default function App() {
       {/* ========================================================================= */}
       {/* SECTION: DEPARTMENTS SECTION                                              */}
       {/* ========================================================================= */}
-      <section id="departments" className="bg-white text-slate-900 py-20 lg:py-28 px-6 lg:px-12 relative border-t border-slate-100">
+      <section id="departments" className="bg-white text-slate-900 py-20 lg:py-28 px-6 lg:px-12 relative border-t border-slate-100 overflow-hidden">
         <div className="max-w-7xl mx-auto">
           {/* Top Header Row */}
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-16 lg:mb-20">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.5 }}
+            className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-16 lg:mb-20"
+          >
             <div>
               {/* Badge */}
-              <div className="inline-flex items-center gap-2 border border-slate-300 bg-white px-3.5 py-1.5 rounded-md text-xs font-medium text-slate-800 shadow-2xs mb-5">
+              <motion.div
+                whileHover={{ scale: 1.05 }}
+                className="inline-flex items-center gap-2 border border-slate-300 bg-white px-3.5 py-1.5 rounded-md text-xs font-medium text-slate-800 shadow-2xs mb-5 cursor-default"
+              >
                 <MedicalCrossIcon />
                 <span>Departments</span>
-              </div>
+              </motion.div>
               {/* Headline */}
               <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-[#121a24] leading-[1.18] tracking-tight max-w-2xl">
                 Specialized departments <br className="hidden sm:inline" />
@@ -519,29 +692,47 @@ export default function App() {
 
             {/* More Departments Action Button */}
             <div>
-              <button className="bg-[#e9ecef] hover:bg-[#dee2e6] text-[#121a24] font-medium pl-6 pr-2 py-2 rounded-full inline-flex items-center gap-3.5 transition-colors text-sm border border-slate-300/60 cursor-pointer group">
+              <motion.button
+                whileHover={{ scale: 1.05, y: -2 }}
+                whileTap={{ scale: 0.95 }}
+                className="bg-[#e9ecef] hover:bg-[#dee2e6] text-[#121a24] font-medium pl-6 pr-2 py-2 rounded-full inline-flex items-center gap-3.5 transition-colors text-sm border border-slate-300/60 cursor-pointer group"
+              >
                 <span className="font-semibold text-slate-800">More Departments</span>
                 <div className="w-7 h-7 rounded-full bg-[#1d70f5] text-white flex items-center justify-center transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                   <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
                 </div>
-              </button>
+              </motion.button>
             </div>
-          </div>
+          </motion.div>
 
           {/* 4 Cards Grid (Row 1: Cardiology & Neurology; Row 2: Radiology & Orthopedics) */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-6">
             {/* 1. Cardiology Image */}
-            <div className="rounded-[22px] overflow-hidden aspect-square shadow-2xs bg-slate-100">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.5 }}
+              whileHover={{ scale: 1.02 }}
+              className="rounded-[22px] overflow-hidden aspect-square shadow-2xs bg-slate-100 cursor-pointer"
+            >
               <img
                 src={deptCardiology}
                 alt="Doctor listening to patient heart"
                 referrerPolicy="no-referrer"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
               />
-            </div>
+            </motion.div>
 
             {/* 1. Cardiology Card */}
-            <div className="bg-[#f4f6f8] rounded-[22px] p-7 flex flex-col justify-between border border-slate-200/50 min-h-[260px]">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              whileHover={{ y: -8, scale: 1.02 }}
+              className="bg-[#f4f6f8] rounded-[22px] p-7 flex flex-col justify-between border border-slate-200/50 min-h-[260px] cursor-pointer shadow-xs transition-shadow hover:shadow-md"
+            >
               <div className="space-y-4">
                 <HeartIcon />
                 <h3 className="text-xl font-bold text-[#121a24] tracking-tight pt-1">
@@ -555,20 +746,34 @@ export default function App() {
                 <span>View Details</span>
                 <ArrowUpRight className="w-3.5 h-3.5 stroke-[2.5] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
-            </div>
+            </motion.div>
 
             {/* 2. Neurology Image */}
-            <div className="rounded-[22px] overflow-hidden aspect-square shadow-2xs bg-slate-100">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+              whileHover={{ scale: 1.02 }}
+              className="rounded-[22px] overflow-hidden aspect-square shadow-2xs bg-slate-100 cursor-pointer"
+            >
               <img
                 src={deptNeurology}
                 alt="Neurologist inspecting brain MRI scan"
                 referrerPolicy="no-referrer"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
               />
-            </div>
+            </motion.div>
 
             {/* 2. Neurology Card */}
-            <div className="bg-[#f4f6f8] rounded-[22px] p-7 flex flex-col justify-between border border-slate-200/50 min-h-[260px]">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.5, delay: 0.3 }}
+              whileHover={{ y: -8, scale: 1.02 }}
+              className="bg-[#f4f6f8] rounded-[22px] p-7 flex flex-col justify-between border border-slate-200/50 min-h-[260px] cursor-pointer shadow-xs transition-shadow hover:shadow-md"
+            >
               <div className="space-y-4">
                 <BrainIcon />
                 <h3 className="text-xl font-bold text-[#121a24] tracking-tight pt-1">
@@ -582,20 +787,34 @@ export default function App() {
                 <span>View Details</span>
                 <ArrowUpRight className="w-3.5 h-3.5 stroke-[2.5] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
-            </div>
+            </motion.div>
 
             {/* 3. Radiology Image */}
-            <div className="rounded-[22px] overflow-hidden aspect-square shadow-2xs bg-slate-100">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              whileHover={{ scale: 1.02 }}
+              className="rounded-[22px] overflow-hidden aspect-square shadow-2xs bg-slate-100 cursor-pointer"
+            >
               <img
                 src={deptRadiology}
                 alt="Patient undergoing MRI scanner procedure"
                 referrerPolicy="no-referrer"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
               />
-            </div>
+            </motion.div>
 
             {/* 3. Radiology Card */}
-            <div className="bg-[#f4f6f8] rounded-[22px] p-7 flex flex-col justify-between border border-slate-200/50 min-h-[260px]">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+              whileHover={{ y: -8, scale: 1.02 }}
+              className="bg-[#f4f6f8] rounded-[22px] p-7 flex flex-col justify-between border border-slate-200/50 min-h-[260px] cursor-pointer shadow-xs transition-shadow hover:shadow-md"
+            >
               <div className="space-y-4">
                 <RibsIcon />
                 <h3 className="text-xl font-bold text-[#121a24] tracking-tight pt-1">
@@ -609,20 +828,34 @@ export default function App() {
                 <span>View Details</span>
                 <ArrowUpRight className="w-3.5 h-3.5 stroke-[2.5] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
-            </div>
+            </motion.div>
 
             {/* 4. Orthopedics Image */}
-            <div className="rounded-[22px] overflow-hidden aspect-square shadow-2xs bg-slate-100">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.5, delay: 0.3 }}
+              whileHover={{ scale: 1.02 }}
+              className="rounded-[22px] overflow-hidden aspect-square shadow-2xs bg-slate-100 cursor-pointer"
+            >
               <img
                 src={deptOrthopedics}
                 alt="Orthopedic doctor examining knee joint"
                 referrerPolicy="no-referrer"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
               />
-            </div>
+            </motion.div>
 
             {/* 4. Orthopedics Card */}
-            <div className="bg-[#f4f6f8] rounded-[22px] p-7 flex flex-col justify-between border border-slate-200/50 min-h-[260px]">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.5, delay: 0.4 }}
+              whileHover={{ y: -8, scale: 1.02 }}
+              className="bg-[#f4f6f8] rounded-[22px] p-7 flex flex-col justify-between border border-slate-200/50 min-h-[260px] cursor-pointer shadow-xs transition-shadow hover:shadow-md"
+            >
               <div className="space-y-4">
                 <JointIcon />
                 <h3 className="text-xl font-bold text-[#121a24] tracking-tight pt-1">
@@ -636,7 +869,7 @@ export default function App() {
                 <span>View Details</span>
                 <ArrowUpRight className="w-3.5 h-3.5 stroke-[2.5] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
@@ -644,15 +877,24 @@ export default function App() {
       {/* ========================================================================= */}
       {/* SECTION 3: SERVICES SECTION (STICKY LEFT + FOLDING CARDS RIGHT)           */}
       {/* ========================================================================= */}
-      <section id="services" className="bg-[#f6f7f9] text-slate-900 py-16 lg:py-24 px-6 lg:px-12 relative border-t border-slate-200/50">
+      <section id="services" className="bg-[#f6f7f9] text-slate-900 py-16 lg:py-24 px-6 lg:px-12 relative border-t border-slate-200/50 overflow-hidden">
         <div className="max-w-7xl mx-auto flex flex-col lg:flex-row gap-12 lg:gap-16 items-start">
           {/* 3.1 STATIC / STICKY LEFT COLUMN */}
-          <div className="w-full lg:w-[42%] lg:sticky lg:top-28 h-fit space-y-7">
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.5 }}
+            className="w-full lg:w-[42%] lg:sticky lg:top-28 h-fit space-y-7"
+          >
             {/* Top Left Badge */}
-            <div className="inline-flex items-center gap-2 border border-slate-300 bg-white px-3.5 py-1.5 rounded-md text-xs font-medium text-slate-800 shadow-2xs">
+            <motion.div
+              whileHover={{ scale: 1.05 }}
+              className="inline-flex items-center gap-2 border border-slate-300 bg-white px-3.5 py-1.5 rounded-md text-xs font-medium text-slate-800 shadow-2xs cursor-default"
+            >
               <MedicalCrossIcon />
               <span>Our Services</span>
-            </div>
+            </motion.div>
 
             {/* Main Section Headline */}
             <h2 className="text-4xl sm:text-5xl lg:text-[2.85rem] font-bold text-[#121a24] leading-[1.14] tracking-tight">
@@ -662,19 +904,34 @@ export default function App() {
 
             {/* Action Button */}
             <div className="pt-2">
-              <button className="bg-[#e9ecef] hover:bg-[#dee2e6] text-[#121a24] font-medium pl-6 pr-2 py-2 rounded-full inline-flex items-center gap-3.5 transition-colors text-sm border border-slate-300/60 cursor-pointer group">
+              <motion.button
+                whileHover={{ scale: 1.05, y: -2 }}
+                whileTap={{ scale: 0.95 }}
+                onClick={() => {
+                  const appointmentEl = document.getElementById('appointment');
+                  if (appointmentEl) appointmentEl.scrollIntoView({ behavior: 'smooth' });
+                }}
+                className="bg-[#e9ecef] hover:bg-[#dee2e6] text-[#121a24] font-medium pl-6 pr-2 py-2 rounded-full inline-flex items-center gap-3.5 transition-colors text-sm border border-slate-300/60 cursor-pointer group"
+              >
                 <span className="font-semibold text-slate-800">Book An Appointment</span>
                 <div className="w-7 h-7 rounded-full bg-[#1d70f5] text-white flex items-center justify-center transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                   <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
                 </div>
-              </button>
+              </motion.button>
             </div>
-          </div>
+          </motion.div>
 
           {/* 3.2 FOLDING CARDS RIGHT COLUMN */}
           <div className="w-full lg:w-[58%] flex flex-col gap-6 lg:gap-8 pb-12">
             {/* Card 1: Emergency care */}
-            <div className="sticky top-24 sm:top-28 bg-white border border-slate-200/90 rounded-[24px] p-6 sm:p-8 shadow-sm hover:shadow-md transition-shadow flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.5 }}
+              whileHover={{ y: -4, scale: 1.01 }}
+              className="sticky top-24 sm:top-28 bg-white border border-slate-200/90 rounded-[24px] p-6 sm:p-8 shadow-sm hover:shadow-md transition-all flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 cursor-pointer"
+            >
               <div className="flex-1 space-y-3">
                 <EmergencyIcon />
                 <h3 className="text-2xl font-bold text-[#121a24] tracking-tight pt-1">
@@ -689,13 +946,20 @@ export default function App() {
                   src={serviceEmergency}
                   alt="Emergency care team"
                   referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
                 />
               </div>
-            </div>
+            </motion.div>
 
             {/* Card 2: General medicine */}
-            <div className="sticky top-28 sm:top-32 bg-white border border-slate-200/90 rounded-[24px] p-6 sm:p-8 shadow-sm hover:shadow-md transition-shadow flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              whileHover={{ y: -4, scale: 1.01 }}
+              className="sticky top-28 sm:top-32 bg-white border border-slate-200/90 rounded-[24px] p-6 sm:p-8 shadow-sm hover:shadow-md transition-all flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 cursor-pointer"
+            >
               <div className="flex-1 space-y-3">
                 <MedicineIcon />
                 <h3 className="text-2xl font-bold text-[#121a24] tracking-tight pt-1">
@@ -710,13 +974,20 @@ export default function App() {
                   src={serviceMedicine}
                   alt="General medicine care"
                   referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
                 />
               </div>
-            </div>
+            </motion.div>
 
             {/* Card 3: Women's health */}
-            <div className="sticky top-32 sm:top-36 bg-white border border-slate-200/90 rounded-[24px] p-6 sm:p-8 shadow-sm hover:shadow-md transition-shadow flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+              whileHover={{ y: -4, scale: 1.01 }}
+              className="sticky top-32 sm:top-36 bg-white border border-slate-200/90 rounded-[24px] p-6 sm:p-8 shadow-sm hover:shadow-md transition-all flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 cursor-pointer"
+            >
               <div className="flex-1 space-y-3">
                 <WomenHealthIcon />
                 <h3 className="text-2xl font-bold text-[#121a24] tracking-tight pt-1">
@@ -731,13 +1002,20 @@ export default function App() {
                   src={serviceWomen}
                   alt="Women's health specialist team"
                   referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
                 />
               </div>
-            </div>
+            </motion.div>
 
             {/* Card 4: Diagnostic imaging */}
-            <div className="sticky top-36 sm:top-40 bg-white border border-slate-200/90 rounded-[24px] p-6 sm:p-8 shadow-sm hover:shadow-md transition-shadow flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.5, delay: 0.3 }}
+              whileHover={{ y: -4, scale: 1.01 }}
+              className="sticky top-36 sm:top-40 bg-white border border-slate-200/90 rounded-[24px] p-6 sm:p-8 shadow-sm hover:shadow-md transition-all flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 cursor-pointer"
+            >
               <div className="flex-1 space-y-3">
                 <DiagnosticIcon />
                 <h3 className="text-2xl font-bold text-[#121a24] tracking-tight pt-1">
@@ -752,10 +1030,10 @@ export default function App() {
                   src={serviceDiagnostic}
                   alt="Diagnostic imaging radiology"
                   referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
                 />
               </div>
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
@@ -763,27 +1041,43 @@ export default function App() {
       {/* ========================================================================= */}
       {/* SECTION 4: WHY CHOOSE US SECTION                                          */}
       {/* ========================================================================= */}
-      <section id="why-choose-us" className="bg-[#f6f7f9] text-slate-900 py-16 lg:py-24 px-6 lg:px-12 relative border-t border-slate-200/50">
+      <section id="why-choose-us" className="bg-[#f6f7f9] text-slate-900 py-16 lg:py-24 px-6 lg:px-12 relative border-t border-slate-200/50 overflow-hidden">
         <div className="max-w-7xl mx-auto">
           {/* Section Header */}
-          <div className="flex flex-col items-center text-center mb-12 lg:mb-16 space-y-4">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.5 }}
+            className="flex flex-col items-center text-center mb-12 lg:mb-16 space-y-4"
+          >
             {/* Centered Badge */}
-            <div className="inline-flex items-center gap-2 border border-slate-300 bg-white px-3.5 py-1.5 rounded-md text-xs font-medium text-slate-800 shadow-2xs">
+            <motion.div
+              whileHover={{ scale: 1.05 }}
+              className="inline-flex items-center gap-2 border border-slate-300 bg-white px-3.5 py-1.5 rounded-md text-xs font-medium text-slate-800 shadow-2xs cursor-default"
+            >
               <MedicalCrossIcon />
               <span>Why Choose Us</span>
-            </div>
+            </motion.div>
 
             {/* Main Headline */}
             <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-[#121a24] leading-[1.18] tracking-tight max-w-2xl">
               Excellence in every <br />
               medical service
             </h2>
-          </div>
+          </motion.div>
 
           {/* 2x2 Feature Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-6xl mx-auto mb-12 lg:mb-16">
             {/* Card 1: Experienced specialists */}
-            <div className="bg-white border border-slate-200/90 rounded-[22px] p-7 sm:p-8 flex items-start justify-between gap-6 hover:shadow-md transition-all group cursor-pointer">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.5 }}
+              whileHover={{ y: -6, scale: 1.015 }}
+              className="bg-white border border-slate-200/90 rounded-[22px] p-7 sm:p-8 flex items-start justify-between gap-6 hover:shadow-md transition-all group cursor-pointer"
+            >
               <div className="flex-1 pr-2">
                 <h3 className="text-xl font-bold text-[#121a24] tracking-tight mb-2.5">
                   Experienced specialists
@@ -792,18 +1086,28 @@ export default function App() {
                   Receive expert care from highly qualified doctors and healthcare.
                 </p>
               </div>
-              <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[#f4f7fc] border border-blue-200/80 flex items-center justify-center text-[#1d70f5] group-hover:bg-[#1d70f5] group-hover:border-[#1d70f5] group-hover:text-white transition-all flex-shrink-0">
+              <motion.div
+                whileHover={{ scale: 1.15, rotate: 6 }}
+                className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[#f4f7fc] border border-blue-200/80 flex items-center justify-center text-[#1d70f5] group-hover:bg-[#1d70f5] group-hover:border-[#1d70f5] group-hover:text-white transition-colors flex-shrink-0"
+              >
                 <svg className="w-8 h-8 sm:w-10 sm:h-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
                   <rect x="2" y="7" width="20" height="14" rx="3" />
                   <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
                   <path d="M12 11v6" />
                   <path d="M9 14h6" />
                 </svg>
-              </div>
-            </div>
+              </motion.div>
+            </motion.div>
 
             {/* Card 2: Advanced technology */}
-            <div className="bg-white border border-slate-200/90 rounded-[22px] p-7 sm:p-8 flex items-start justify-between gap-6 hover:shadow-md transition-all group cursor-pointer">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              whileHover={{ y: -6, scale: 1.015 }}
+              className="bg-white border border-slate-200/90 rounded-[22px] p-7 sm:p-8 flex items-start justify-between gap-6 hover:shadow-md transition-all group cursor-pointer"
+            >
               <div className="flex-1 pr-2">
                 <h3 className="text-xl font-bold text-[#121a24] tracking-tight mb-2.5">
                   Advanced technology
@@ -812,17 +1116,27 @@ export default function App() {
                   Our hospital features modern diagnostic equipment and innovative.
                 </p>
               </div>
-              <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[#f4f7fc] border border-blue-200/80 flex items-center justify-center text-[#1d70f5] group-hover:bg-[#1d70f5] group-hover:border-[#1d70f5] group-hover:text-white transition-all flex-shrink-0">
+              <motion.div
+                whileHover={{ scale: 1.15, rotate: -6 }}
+                className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[#f4f7fc] border border-blue-200/80 flex items-center justify-center text-[#1d70f5] group-hover:bg-[#1d70f5] group-hover:border-[#1d70f5] group-hover:text-white transition-colors flex-shrink-0"
+              >
                 <svg className="w-8 h-8 sm:w-10 sm:h-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M9 3h6v4H9z" />
                   <rect x="6" y="7" width="12" height="14" rx="3" />
                   <path d="M12 11v6" />
                 </svg>
-              </div>
-            </div>
+              </motion.div>
+            </motion.div>
 
             {/* Card 3: Trusted healthcare */}
-            <div className="bg-white border border-slate-200/90 rounded-[22px] p-7 sm:p-8 flex items-start justify-between gap-6 hover:shadow-md transition-all group cursor-pointer">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+              whileHover={{ y: -6, scale: 1.015 }}
+              className="bg-white border border-slate-200/90 rounded-[22px] p-7 sm:p-8 flex items-start justify-between gap-6 hover:shadow-md transition-all group cursor-pointer"
+            >
               <div className="flex-1 pr-2">
                 <h3 className="text-xl font-bold text-[#121a24] tracking-tight mb-2.5">
                   Trusted healthcare
@@ -831,7 +1145,10 @@ export default function App() {
                   Thousands of patients rely on us for quality medical services.
                 </p>
               </div>
-              <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[#f4f7fc] border border-blue-200/80 flex items-center justify-center text-[#1d70f5] group-hover:bg-[#1d70f5] group-hover:border-[#1d70f5] group-hover:text-white transition-all flex-shrink-0">
+              <motion.div
+                whileHover={{ scale: 1.15, rotate: 6 }}
+                className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[#f4f7fc] border border-blue-200/80 flex items-center justify-center text-[#1d70f5] group-hover:bg-[#1d70f5] group-hover:border-[#1d70f5] group-hover:text-white transition-colors flex-shrink-0"
+              >
                 <svg className="w-8 h-8 sm:w-10 sm:h-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M2 15c6.667-6 13.333-6 20 0" />
                   <path d="M2 9c6.667 6 13.333 6 20 0" />
@@ -839,11 +1156,18 @@ export default function App() {
                   <path d="M6 7v10" />
                   <path d="M18 7v10" />
                 </svg>
-              </div>
-            </div>
+              </motion.div>
+            </motion.div>
 
             {/* Card 4: 24/7 emergency care */}
-            <div className="bg-white border border-slate-200/90 rounded-[22px] p-7 sm:p-8 flex items-start justify-between gap-6 hover:shadow-md transition-all group cursor-pointer">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.5, delay: 0.3 }}
+              whileHover={{ y: -6, scale: 1.015 }}
+              className="bg-white border border-slate-200/90 rounded-[22px] p-7 sm:p-8 flex items-start justify-between gap-6 hover:shadow-md transition-all group cursor-pointer"
+            >
               <div className="flex-1 pr-2">
                 <h3 className="text-xl font-bold text-[#121a24] tracking-tight mb-2.5">
                   24/7 emergency care
@@ -852,7 +1176,10 @@ export default function App() {
                   Emergency medical services are available around the clock with rapid.
                 </p>
               </div>
-              <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[#f4f7fc] border border-blue-200/80 flex items-center justify-center text-[#1d70f5] group-hover:bg-[#1d70f5] group-hover:border-[#1d70f5] group-hover:text-white transition-all flex-shrink-0">
+              <motion.div
+                whileHover={{ scale: 1.15, rotate: -6 }}
+                className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[#f4f7fc] border border-blue-200/80 flex items-center justify-center text-[#1d70f5] group-hover:bg-[#1d70f5] group-hover:border-[#1d70f5] group-hover:text-white transition-colors flex-shrink-0"
+              >
                 <svg className="w-8 h-8 sm:w-10 sm:h-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
                   <rect x="1" y="6" width="18" height="12" rx="2" />
                   <path d="M19 13h4l-2-4h-2" />
@@ -861,49 +1188,69 @@ export default function App() {
                   <path d="M10 9v4" />
                   <path d="M8 11h4" />
                 </svg>
-              </div>
-            </div>
+              </motion.div>
+            </motion.div>
           </div>
 
           {/* Bottom Wide Image Banner */}
-          <div className="max-w-6xl mx-auto rounded-[24px] overflow-hidden shadow-sm bg-slate-200 border border-slate-200/80 aspect-[16/8] sm:aspect-[21/9] lg:aspect-[2.4/1]">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.98 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.6 }}
+            className="max-w-6xl mx-auto rounded-[24px] overflow-hidden shadow-sm bg-slate-200 border border-slate-200/80 aspect-[16/8] sm:aspect-[21/9] lg:aspect-[2.4/1]"
+          >
             <img
               src={whyChooseUsBanner}
               alt="Doctor assisting elderly patient in wheelchair"
               referrerPolicy="no-referrer"
               className="w-full h-full object-cover object-center"
             />
-          </div>
+          </motion.div>
         </div>
       </section>
 
       {/* ========================================================================= */}
       {/* SECTION: OUR DOCTORS SECTION (WITH INTERACTIVE PLUS/CLOSE CARDS)          */}
       {/* ========================================================================= */}
-      <section id="doctors" className="bg-white text-slate-900 py-20 lg:py-28 px-6 lg:px-12 relative border-t border-slate-100">
+      <section id="doctors" className="bg-white text-slate-900 py-20 lg:py-28 px-6 lg:px-12 relative border-t border-slate-100 overflow-hidden">
         <div className="max-w-7xl mx-auto">
           {/* Section Header */}
-          <div className="flex flex-col items-center text-center mb-14 lg:mb-16 space-y-4">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.5 }}
+            className="flex flex-col items-center text-center mb-14 lg:mb-16 space-y-4"
+          >
             {/* Centered Badge */}
-            <div className="inline-flex items-center gap-2 border border-slate-300 bg-white px-3.5 py-1.5 rounded-md text-xs font-medium text-slate-800 shadow-2xs">
+            <motion.div
+              whileHover={{ scale: 1.05 }}
+              className="inline-flex items-center gap-2 border border-slate-300 bg-white px-3.5 py-1.5 rounded-md text-xs font-medium text-slate-800 shadow-2xs cursor-default"
+            >
               <MedicalCrossIcon />
               <span>Our Doctors</span>
-            </div>
+            </motion.div>
 
             {/* Main Headline */}
             <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-[#121a24] leading-[1.18] tracking-tight max-w-2xl">
               Meet our experienced <br />
               doctors for care
             </h2>
-          </div>
+          </motion.div>
 
           {/* 3-Column Doctors Grid (6 Cards) */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 max-w-6xl mx-auto">
-            {doctorsData.map((doc) => {
+            {doctorsData.map((doc, index) => {
               const isActive = activeDoctorId === doc.id;
               return (
-                <div
+                <motion.div
                   key={doc.id}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-50px" }}
+                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                  whileHover={{ y: -6 }}
                   className="relative rounded-[22px] overflow-hidden aspect-[3/4] sm:aspect-[4/5] lg:aspect-[3/4] shadow-sm bg-slate-100 border border-slate-200/60 group transition-all"
                 >
                   {/* Photo view (Card Front) */}
@@ -912,7 +1259,7 @@ export default function App() {
                       src={doc.image}
                       alt={doc.name}
                       referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover object-top"
+                      className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
                     />
                     {/* Dark gradient overlay at bottom */}
                     <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-6 sm:p-7 flex flex-col justify-end">
@@ -925,73 +1272,87 @@ export default function App() {
                     </div>
 
                     {/* Top Right Plus Button */}
-                    <button
+                    <motion.button
+                      whileHover={{ scale: 1.25, rotate: 90 }}
+                      whileTap={{ scale: 0.85 }}
                       onClick={() => setActiveDoctorId(doc.id)}
                       aria-label={`View details for ${doc.name}`}
-                      className="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/20 backdrop-blur-md hover:bg-white/35 text-white border border-white/30 flex items-center justify-center transition-transform hover:scale-105 cursor-pointer z-10 shadow-sm"
+                      className="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/20 backdrop-blur-md hover:bg-white/40 text-white border border-white/30 flex items-center justify-center transition-colors cursor-pointer z-10 shadow-sm"
                     >
                       <Plus className="w-5 h-5 text-white stroke-[2.2]" />
-                    </button>
+                    </motion.button>
                   </div>
 
                   {/* Info Overlay View (Card Back) */}
-                  {isActive && (
-                    <div className="absolute inset-0 bg-white rounded-[22px] p-6 sm:p-7 border border-slate-200/90 shadow-2xl flex flex-col justify-between z-20 animate-in fade-in zoom-in-95 duration-200">
-                      {/* Top Right Close Button (Blue Circle with X) */}
-                      <button
-                        onClick={() => setActiveDoctorId(null)}
-                        aria-label="Close details"
-                        className="absolute top-5 right-5 w-9 h-9 rounded-full bg-[#1d70f5] hover:bg-blue-600 text-white shadow-md flex items-center justify-center transition-transform hover:scale-105 cursor-pointer z-30"
+                  <AnimatePresence>
+                    {isActive && (
+                      <motion.div
+                        initial={{ opacity: 0, scale: 0.9, y: 15 }}
+                        animate={{ opacity: 1, scale: 1, y: 0 }}
+                        exit={{ opacity: 0, scale: 0.9, y: 15 }}
+                        transition={{ type: "spring", stiffness: 300, damping: 25 }}
+                        className="absolute inset-0 bg-white rounded-[22px] p-6 sm:p-7 border border-slate-200/90 shadow-2xl flex flex-col justify-between z-20"
                       >
-                        <X className="w-5 h-5 text-white stroke-[2.2]" />
-                      </button>
-
-                      {/* Info Content */}
-                      <div className="space-y-4 pt-2">
-                        <div>
-                          <h3 className="text-xl font-bold text-[#121a24] tracking-tight leading-tight">
-                            {doc.name}
-                          </h3>
-                          <p className="text-xs font-semibold text-slate-500 mt-1">
-                            {doc.title}
-                          </p>
-                        </div>
-
-                        <p className="text-xs text-slate-500 leading-relaxed border-t border-slate-100 pt-3">
-                          {doc.bio}
-                        </p>
-
-                        <div className="space-y-2.5 pt-1">
-                          <div className="flex items-center gap-3 text-xs font-medium text-slate-700">
-                            <Phone className="w-4 h-4 text-slate-400 shrink-0" />
-                            <span>{doc.phone}</span>
-                          </div>
-                          <div className="flex items-center gap-3 text-xs font-medium text-slate-700">
-                            <MapPin className="w-4 h-4 text-slate-400 shrink-0" />
-                            <span>{doc.address}</span>
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Action Button: Book An Appointment */}
-                      <div className="pt-4">
-                        <button
-                          onClick={() => {
-                            setActiveDoctorId(null);
-                            const appointmentEl = document.getElementById('appointment');
-                            if (appointmentEl) appointmentEl.scrollIntoView({ behavior: 'smooth' });
-                          }}
-                          className="w-full bg-[#1d70f5] hover:bg-blue-600 text-white font-semibold pl-5 pr-1.5 py-1.5 rounded-full flex items-center justify-between text-xs transition-colors shadow-sm cursor-pointer group"
+                        {/* Top Right Close Button (Blue Circle with X) */}
+                        <motion.button
+                          whileHover={{ scale: 1.2, rotate: -90 }}
+                          whileTap={{ scale: 0.85 }}
+                          onClick={() => setActiveDoctorId(null)}
+                          aria-label="Close details"
+                          className="absolute top-5 right-5 w-9 h-9 rounded-full bg-[#1d70f5] hover:bg-blue-600 text-white shadow-md flex items-center justify-center transition-colors cursor-pointer z-30"
                         >
-                          <span className="font-semibold">Book An Appointment</span>
-                          <div className="w-7 h-7 rounded-full bg-white text-[#1d70f5] flex items-center justify-center transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                            <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
+                          <X className="w-5 h-5 text-white stroke-[2.2]" />
+                        </motion.button>
+
+                        {/* Info Content */}
+                        <div className="space-y-4 pt-2">
+                          <div>
+                            <h3 className="text-xl font-bold text-[#121a24] tracking-tight leading-tight">
+                              {doc.name}
+                            </h3>
+                            <p className="text-xs font-semibold text-slate-500 mt-1">
+                              {doc.title}
+                            </p>
                           </div>
-                        </button>
-                      </div>
-                    </div>
-                  )}
-                </div>
+
+                          <p className="text-xs text-slate-500 leading-relaxed border-t border-slate-100 pt-3">
+                            {doc.bio}
+                          </p>
+
+                          <div className="space-y-2.5 pt-1">
+                            <div className="flex items-center gap-3 text-xs font-medium text-slate-700">
+                              <Phone className="w-4 h-4 text-slate-400 shrink-0" />
+                              <span>{doc.phone}</span>
+                            </div>
+                            <div className="flex items-center gap-3 text-xs font-medium text-slate-700">
+                              <MapPin className="w-4 h-4 text-slate-400 shrink-0" />
+                              <span>{doc.address}</span>
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* Action Button: Book An Appointment */}
+                        <div className="pt-4">
+                          <motion.button
+                            whileHover={{ scale: 1.02 }}
+                            whileTap={{ scale: 0.98 }}
+                            onClick={() => {
+                              setActiveDoctorId(null);
+                              const appointmentEl = document.getElementById('appointment');
+                              if (appointmentEl) appointmentEl.scrollIntoView({ behavior: 'smooth' });
+                            }}
+                            className="w-full bg-[#1d70f5] hover:bg-blue-600 text-white font-semibold pl-5 pr-1.5 py-1.5 rounded-full flex items-center justify-between text-xs transition-colors shadow-sm cursor-pointer group"
+                          >
+                            <span className="font-semibold">Book An Appointment</span>
+                            <div className="w-7 h-7 rounded-full bg-white text-[#1d70f5] flex items-center justify-center transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                              <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
+                            </div>
+                          </motion.button>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </motion.div>
               );
             })}
           </div>
@@ -1001,28 +1362,44 @@ export default function App() {
       {/* ========================================================================= */}
       {/* SECTION: TESTIMONIALS SECTION (2 ROWS, AUTOPLAY INFINITE VIDEO CARDS)     */}
       {/* ========================================================================= */}
-      <section id="testimonials" className="bg-white text-slate-900 py-20 lg:py-28 px-6 lg:px-12 relative border-t border-slate-100">
+      <section id="testimonials" className="bg-white text-slate-900 py-20 lg:py-28 px-6 lg:px-12 relative border-t border-slate-100 overflow-hidden">
         <div className="max-w-7xl mx-auto">
           {/* Header */}
-          <div className="flex flex-col items-start mb-14 lg:mb-16 space-y-4">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.5 }}
+            className="flex flex-col items-start mb-14 lg:mb-16 space-y-4"
+          >
             {/* Badge */}
-            <div className="inline-flex items-center gap-2 border border-slate-300 bg-white px-3.5 py-1.5 rounded-md text-xs font-medium text-slate-800 shadow-2xs">
+            <motion.div
+              whileHover={{ scale: 1.05 }}
+              className="inline-flex items-center gap-2 border border-slate-300 bg-white px-3.5 py-1.5 rounded-md text-xs font-medium text-slate-800 shadow-2xs cursor-default"
+            >
               <MedicalCrossIcon />
               <span>Testimonials</span>
-            </div>
+            </motion.div>
 
             {/* Headline */}
             <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-[#121a24] leading-[1.18] tracking-tight max-w-2xl">
               Trusted healthcare, <br />
               trusted voices
             </h2>
-          </div>
+          </motion.div>
 
           {/* Testimonial Grid (3 Columns x 2 Rows) */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 max-w-6xl mx-auto items-stretch">
             {/* ------------------ ROW 1 ------------------ */}
             {/* Row 1 - Card 1 (Left): Brian Foster Quote */}
-            <div className="bg-[#f4f6f8] rounded-[22px] p-7 sm:p-8 border border-slate-200/50 flex flex-col justify-between shadow-2xs min-h-[300px]">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.5 }}
+              whileHover={{ y: -6, scale: 1.01 }}
+              className="bg-[#f4f6f8] rounded-[22px] p-7 sm:p-8 border border-slate-200/50 flex flex-col justify-between shadow-2xs min-h-[300px] cursor-pointer"
+            >
               <p className="text-slate-700 text-sm leading-relaxed tracking-normal font-normal">
                 &ldquo; The nurses were compassionate, attentive, and always available whenever I needed assistance. The hospital's modern facilities, efficient service. &rdquo;
               </p>
@@ -1043,10 +1420,17 @@ export default function App() {
                   </p>
                 </div>
               </div>
-            </div>
+            </motion.div>
 
             {/* Row 1 - Card 2 (Center): Melissa Grant Quote */}
-            <div className="bg-[#f4f6f8] rounded-[22px] p-7 sm:p-8 border border-slate-200/50 flex flex-col justify-between shadow-2xs min-h-[300px]">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              whileHover={{ y: -6, scale: 1.01 }}
+              className="bg-[#f4f6f8] rounded-[22px] p-7 sm:p-8 border border-slate-200/50 flex flex-col justify-between shadow-2xs min-h-[300px] cursor-pointer"
+            >
               <p className="text-slate-700 text-sm leading-relaxed tracking-normal font-normal">
                 &ldquo; The nurses were compassionate, attentive, and always available whenever I needed assistance. The hospital's modern facilities, efficient service. &rdquo;
               </p>
@@ -1067,10 +1451,17 @@ export default function App() {
                   </p>
                 </div>
               </div>
-            </div>
+            </motion.div>
 
             {/* Row 1 - Card 3 (Right): VIDEO CONTAINER (Autoplay, Loop, Muted, No Play Button) */}
-            <div className="rounded-[22px] overflow-hidden border border-slate-200/60 bg-slate-100 relative min-h-[300px] h-full shadow-2xs select-none pointer-events-none">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+              whileHover={{ scale: 1.02 }}
+              className="rounded-[22px] overflow-hidden border border-slate-200/60 bg-slate-100 relative min-h-[300px] h-full shadow-2xs select-none pointer-events-none"
+            >
               <video
                 autoPlay
                 loop
@@ -1082,11 +1473,18 @@ export default function App() {
               >
                 <source src="https://assets.mixkit.co/videos/preview/mixkit-doctor-explaining-something-to-his-patient-42774-large.mp4" type="video/mp4" />
               </video>
-            </div>
+            </motion.div>
 
             {/* ------------------ ROW 2 ------------------ */}
             {/* Row 2 - Card 1 (Left): VIDEO CONTAINER (Autoplay, Loop, Muted, No Play Button) */}
-            <div className="rounded-[22px] overflow-hidden border border-slate-200/60 bg-slate-100 relative min-h-[300px] h-full shadow-2xs select-none pointer-events-none">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              whileHover={{ scale: 1.02 }}
+              className="rounded-[22px] overflow-hidden border border-slate-200/60 bg-slate-100 relative min-h-[300px] h-full shadow-2xs select-none pointer-events-none"
+            >
               <video
                 autoPlay
                 loop
@@ -1098,10 +1496,17 @@ export default function App() {
               >
                 <source src="https://assets.mixkit.co/videos/preview/mixkit-physiotherapist-helping-a-patient-do-exercises-42767-large.mp4" type="video/mp4" />
               </video>
-            </div>
+            </motion.div>
 
             {/* Row 2 - Card 2 (Center): Daniel Reyes Quote */}
-            <div className="bg-[#f4f6f8] rounded-[22px] p-7 sm:p-8 border border-slate-200/50 flex flex-col justify-between shadow-2xs min-h-[300px]">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+              whileHover={{ y: -6, scale: 1.01 }}
+              className="bg-[#f4f6f8] rounded-[22px] p-7 sm:p-8 border border-slate-200/50 flex flex-col justify-between shadow-2xs min-h-[300px] cursor-pointer"
+            >
               <p className="text-slate-700 text-sm leading-relaxed tracking-normal font-normal">
                 &ldquo; The nurses were compassionate, attentive, and always available whenever I needed assistance. The hospital's modern facilities, efficient service. &rdquo;
               </p>
@@ -1122,10 +1527,17 @@ export default function App() {
                   </p>
                 </div>
               </div>
-            </div>
+            </motion.div>
 
             {/* Row 2 - Card 3 (Right): Sophie Tran Quote */}
-            <div className="bg-[#f4f6f8] rounded-[22px] p-7 sm:p-8 border border-slate-200/50 flex flex-col justify-between shadow-2xs min-h-[300px]">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.5, delay: 0.3 }}
+              whileHover={{ y: -6, scale: 1.01 }}
+              className="bg-[#f4f6f8] rounded-[22px] p-7 sm:p-8 border border-slate-200/50 flex flex-col justify-between shadow-2xs min-h-[300px] cursor-pointer"
+            >
               <p className="text-slate-700 text-sm leading-relaxed tracking-normal font-normal">
                 &ldquo; The nurses were compassionate, attentive, and always available whenever I needed assistance. The hospital's modern facilities, efficient service. &rdquo;
               </p>
@@ -1146,7 +1558,7 @@ export default function App() {
                   </p>
                 </div>
               </div>
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
@@ -1154,9 +1566,15 @@ export default function App() {
       {/* ========================================================================= */}
       {/* SECTION 5: APPOINTMENT BANNER SECTION                                     */}
       {/* ========================================================================= */}
-      <section id="appointment" className="bg-[#f6f7f9] text-slate-900 py-12 lg:py-16 px-6 lg:px-12 relative border-t border-slate-200/50">
+      <section id="appointment" className="bg-[#f6f7f9] text-slate-900 py-12 lg:py-16 px-6 lg:px-12 relative border-t border-slate-200/50 overflow-hidden">
         <div className="max-w-7xl mx-auto">
-          <div className="bg-[#142337] rounded-[24px] p-8 sm:p-12 lg:p-16 relative overflow-hidden shadow-xl text-white">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.5 }}
+            className="bg-[#142337] rounded-[24px] p-8 sm:p-12 lg:p-16 relative overflow-hidden shadow-xl text-white"
+          >
             {/* Background Medical Cross / ECG Pattern Overlay */}
             <div className="absolute inset-0 opacity-10 pointer-events-none">
               <svg className="w-full h-full" viewBox="0 0 800 400" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1219,7 +1637,9 @@ export default function App() {
 
               {/* Field 4: Submit Button */}
               <div>
-                <button
+                <motion.button
+                  whileHover={{ scale: 1.04, y: -2 }}
+                  whileTap={{ scale: 0.96 }}
                   type="submit"
                   className="w-full bg-white hover:bg-slate-100 text-[#121a24] font-semibold pl-6 pr-2 py-2.5 rounded-full flex items-center justify-between transition-colors shadow-md cursor-pointer group text-sm"
                 >
@@ -1227,37 +1647,53 @@ export default function App() {
                   <div className="w-7 h-7 rounded-full bg-[#1d70f5] text-white flex items-center justify-center transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                     <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
                   </div>
-                </button>
+                </motion.button>
               </div>
             </form>
-          </div>
+          </motion.div>
         </div>
       </section>
 
       {/* ========================================================================= */}
       {/* SECTION 6: HEALTH PACKAGES / PRICING SECTION                              */}
       {/* ========================================================================= */}
-      <section id="pricing" className="bg-[#f6f7f9] text-slate-900 py-16 lg:py-24 px-6 lg:px-12 relative border-t border-slate-200/50">
+      <section id="pricing" className="bg-[#f6f7f9] text-slate-900 py-16 lg:py-24 px-6 lg:px-12 relative border-t border-slate-200/50 overflow-hidden">
         <div className="max-w-7xl mx-auto">
           {/* Header */}
-          <div className="flex flex-col items-center text-center mb-14 lg:mb-16 space-y-4">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.5 }}
+            className="flex flex-col items-center text-center mb-14 lg:mb-16 space-y-4"
+          >
             {/* Badge */}
-            <div className="inline-flex items-center gap-2 border border-slate-300 bg-white px-3.5 py-1.5 rounded-md text-xs font-medium text-slate-800 shadow-2xs">
+            <motion.div
+              whileHover={{ scale: 1.05 }}
+              className="inline-flex items-center gap-2 border border-slate-300 bg-white px-3.5 py-1.5 rounded-md text-xs font-medium text-slate-800 shadow-2xs cursor-default"
+            >
               <MedicalCrossIcon />
               <span>Health Packages</span>
-            </div>
+            </motion.div>
 
             {/* Headline */}
             <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-[#121a24] leading-[1.18] tracking-tight max-w-2xl">
               Affordable health packages <br />
               for every need
             </h2>
-          </div>
+          </motion.div>
 
           {/* 3 Pricing Cards */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 max-w-6xl mx-auto items-stretch">
             {/* CARD 1: Basic Health Check */}
-            <div className="bg-[#f4f6f8] rounded-[24px] p-7 sm:p-8 border border-slate-200/60 flex flex-col justify-between shadow-xs">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.5 }}
+              whileHover={{ y: -8, scale: 1.02 }}
+              className="bg-[#f4f6f8] rounded-[24px] p-7 sm:p-8 border border-slate-200/60 flex flex-col justify-between shadow-xs transition-shadow hover:shadow-lg cursor-pointer"
+            >
               <div>
                 <div className="border border-slate-300/80 bg-white px-3.5 py-1 rounded-md text-xs font-medium text-slate-700 inline-block mb-6 shadow-2xs">
                   Basic Health Check
@@ -1295,16 +1731,27 @@ export default function App() {
               </div>
 
               {/* Action Button */}
-              <button className="w-full bg-[#e9ecef] hover:bg-[#dee2e6] text-[#121a24] font-medium pl-6 pr-1.5 py-1.5 rounded-full flex items-center justify-between transition-colors border border-slate-300/60 cursor-pointer group text-sm">
+              <motion.button
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
+                className="w-full bg-[#e9ecef] hover:bg-[#dee2e6] text-[#121a24] font-medium pl-6 pr-1.5 py-1.5 rounded-full flex items-center justify-between transition-colors border border-slate-300/60 cursor-pointer group text-sm"
+              >
                 <span className="font-semibold text-slate-800">Choose Plan</span>
                 <div className="w-7 h-7 rounded-full bg-[#1d70f5] text-white flex items-center justify-center transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                   <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
                 </div>
-              </button>
-            </div>
+              </motion.button>
+            </motion.div>
 
             {/* CARD 2: Standard Health Check (DARK HIGHLIGHTED) */}
-            <div className="bg-[#192739] rounded-[24px] p-7 sm:p-8 border border-slate-700/60 text-white flex flex-col justify-between shadow-xl relative">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              whileHover={{ y: -8, scale: 1.02 }}
+              className="bg-[#192739] rounded-[24px] p-7 sm:p-8 border border-slate-700/60 text-white flex flex-col justify-between shadow-xl relative cursor-pointer"
+            >
               <div>
                 <div className="border border-white/30 bg-white/10 text-white px-3.5 py-1 rounded-md text-xs font-medium inline-block mb-6">
                   Standard Health Check
@@ -1342,16 +1789,27 @@ export default function App() {
               </div>
 
               {/* Action Button */}
-              <button className="w-full bg-white hover:bg-slate-100 text-[#121a24] font-medium pl-6 pr-1.5 py-1.5 rounded-full flex items-center justify-between transition-colors cursor-pointer group text-sm shadow-md">
+              <motion.button
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
+                className="w-full bg-white hover:bg-slate-100 text-[#121a24] font-medium pl-6 pr-1.5 py-1.5 rounded-full flex items-center justify-between transition-colors cursor-pointer group text-sm shadow-md"
+              >
                 <span className="font-bold text-[#121a24]">Choose Plan</span>
                 <div className="w-7 h-7 rounded-full bg-[#1d70f5] text-white flex items-center justify-center transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                   <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
                 </div>
-              </button>
-            </div>
+              </motion.button>
+            </motion.div>
 
             {/* CARD 3: Premium Health Check */}
-            <div className="bg-[#f4f6f8] rounded-[24px] p-7 sm:p-8 border border-slate-200/60 flex flex-col justify-between shadow-xs">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+              whileHover={{ y: -8, scale: 1.02 }}
+              className="bg-[#f4f6f8] rounded-[24px] p-7 sm:p-8 border border-slate-200/60 flex flex-col justify-between shadow-xs transition-shadow hover:shadow-lg cursor-pointer"
+            >
               <div>
                 <div className="border border-slate-300/80 bg-white px-3.5 py-1 rounded-md text-xs font-medium text-slate-700 inline-block mb-6 shadow-2xs">
                   Premium Health Check
@@ -1389,13 +1847,17 @@ export default function App() {
               </div>
 
               {/* Action Button */}
-              <button className="w-full bg-[#e9ecef] hover:bg-[#dee2e6] text-[#121a24] font-medium pl-6 pr-1.5 py-1.5 rounded-full flex items-center justify-between transition-colors border border-slate-300/60 cursor-pointer group text-sm">
+              <motion.button
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
+                className="w-full bg-[#e9ecef] hover:bg-[#dee2e6] text-[#121a24] font-medium pl-6 pr-1.5 py-1.5 rounded-full flex items-center justify-between transition-colors border border-slate-300/60 cursor-pointer group text-sm"
+              >
                 <span className="font-semibold text-slate-800">Choose Plan</span>
                 <div className="w-7 h-7 rounded-full bg-[#1d70f5] text-white flex items-center justify-center transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                   <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
                 </div>
-              </button>
-            </div>
+              </motion.button>
+            </motion.div>
           </div>
         </div>
       </section>
@@ -1403,17 +1865,26 @@ export default function App() {
       {/* ========================================================================= */}
       {/* SECTION 7: FREQUENTLY ASKED QUESTIONS (FAQ)                               */}
       {/* ========================================================================= */}
-      <section id="faq" className="bg-[#f6f7f9] text-slate-900 py-20 lg:py-28 px-6 lg:px-12 relative border-t border-slate-200/50">
+      <section id="faq" className="bg-[#f6f7f9] text-slate-900 py-20 lg:py-28 px-6 lg:px-12 relative border-t border-slate-200/50 overflow-hidden">
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             {/* Left Column: Heading & Get In Touch CTA */}
-            <div className="lg:col-span-5 space-y-8">
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.5 }}
+              className="lg:col-span-5 space-y-8"
+            >
               <div className="space-y-4">
                 {/* Badge */}
-                <div className="inline-flex items-center gap-2 border border-slate-300 bg-white px-3.5 py-1.5 rounded-md text-xs font-medium text-slate-800 shadow-2xs">
+                <motion.div
+                  whileHover={{ scale: 1.05 }}
+                  className="inline-flex items-center gap-2 border border-slate-300 bg-white px-3.5 py-1.5 rounded-md text-xs font-medium text-slate-800 shadow-2xs cursor-default"
+                >
                   <MedicalCrossIcon />
                   <span>Faq's</span>
-                </div>
+                </motion.div>
 
                 {/* Headline */}
                 <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-[#121a24] leading-[1.18] tracking-tight">
@@ -1429,7 +1900,9 @@ export default function App() {
                   <p className="text-slate-600 font-normal">Get in touch with us</p>
                 </div>
 
-                <a
+                <motion.a
+                  whileHover={{ scale: 1.05, y: -2 }}
+                  whileTap={{ scale: 0.95 }}
                   href="#appointment"
                   className="bg-[#1d70f5] hover:bg-blue-600 text-white font-medium pl-6 pr-2 py-2 rounded-full inline-flex items-center gap-3.5 transition-colors text-sm shadow-md group cursor-pointer"
                 >
@@ -1437,18 +1910,22 @@ export default function App() {
                   <div className="w-7 h-7 rounded-full bg-white text-[#1d70f5] flex items-center justify-center transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                     <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
                   </div>
-                </a>
+                </motion.a>
               </div>
-            </div>
+            </motion.div>
 
             {/* Right Column: FAQ Accordion Stack */}
             <div className="lg:col-span-7 space-y-3.5">
               {faqData.map((faq, index) => {
                 const isOpen = openFaqIndex === index;
                 return (
-                  <div
+                  <motion.div
                     key={index}
-                    className="bg-white rounded-[20px] p-6 sm:p-7 border border-slate-200/80 shadow-2xs transition-all"
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: "-50px" }}
+                    transition={{ duration: 0.4, delay: index * 0.08 }}
+                    className="bg-white rounded-[20px] p-6 sm:p-7 border border-slate-200/80 shadow-2xs transition-all hover:shadow-xs"
                   >
                     <button
                       onClick={() => setOpenFaqIndex(isOpen ? null : index)}
@@ -1457,21 +1934,35 @@ export default function App() {
                       <span className="text-base sm:text-lg font-bold text-[#121a24] tracking-tight group-hover:text-[#1d70f5] transition-colors">
                         {faq.question}
                       </span>
-                      <div className="w-9 h-9 rounded-full bg-[#192739] text-white flex items-center justify-center shrink-0 transition-transform group-hover:scale-105">
+                      <motion.div
+                        animate={{ rotate: isOpen ? 180 : 0 }}
+                        transition={{ duration: 0.3 }}
+                        className="w-9 h-9 rounded-full bg-[#192739] text-white flex items-center justify-center shrink-0"
+                      >
                         {isOpen ? (
-                          <span className="text-lg font-bold leading-none select-none">+</span>
-                        ) : (
                           <span className="text-lg font-bold leading-none select-none">−</span>
+                        ) : (
+                          <span className="text-lg font-bold leading-none select-none">+</span>
                         )}
-                      </div>
+                      </motion.div>
                     </button>
 
-                    {isOpen && (
-                      <div className="mt-4 pt-2 border-t border-slate-100 text-slate-500 text-sm leading-relaxed animate-in fade-in duration-200">
-                        {faq.answer}
-                      </div>
-                    )}
-                  </div>
+                    <AnimatePresence>
+                      {isOpen && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.3 }}
+                          className="overflow-hidden"
+                        >
+                          <div className="mt-4 pt-3 border-t border-slate-100 text-slate-500 text-sm leading-relaxed">
+                            {faq.answer}
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </motion.div>
                 );
               })}
             </div>
@@ -1482,9 +1973,15 @@ export default function App() {
       {/* ========================================================================= */}
       {/* SECTION 8: DOCTOR CTA BANNER SECTION                                       */}
       {/* ========================================================================= */}
-      <section className="bg-[#f6f7f9] py-12 lg:py-16 px-6 lg:px-12 relative border-t border-slate-200/50">
+      <section className="bg-[#f6f7f9] py-12 lg:py-16 px-6 lg:px-12 relative border-t border-slate-200/50 overflow-hidden">
         <div className="max-w-7xl mx-auto">
-          <div className="bg-[#142337] rounded-[24px] overflow-hidden relative shadow-xl text-white min-h-[340px] flex flex-col lg:flex-row items-center justify-between">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.98 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.6 }}
+            className="bg-[#142337] rounded-[24px] overflow-hidden relative shadow-xl text-white min-h-[340px] flex flex-col lg:flex-row items-center justify-between"
+          >
             {/* Background Image on Right */}
             <div className="absolute right-0 top-0 bottom-0 w-full lg:w-3/5 pointer-events-none opacity-40 lg:opacity-100">
               <img
@@ -1499,10 +1996,13 @@ export default function App() {
             {/* Left Content Overlay */}
             <div className="relative z-10 p-8 sm:p-12 lg:p-16 space-y-6 max-w-xl">
               {/* Badge */}
-              <div className="inline-flex items-center gap-2 border border-slate-500/50 bg-[#1e2f47]/80 px-3.5 py-1.5 rounded-md text-xs font-medium text-white shadow-2xs backdrop-blur-xs">
+              <motion.div
+                whileHover={{ scale: 1.05 }}
+                className="inline-flex items-center gap-2 border border-slate-500/50 bg-[#1e2f47]/80 px-3.5 py-1.5 rounded-md text-xs font-medium text-white shadow-2xs backdrop-blur-xs cursor-default"
+              >
                 <MedicalCrossIcon />
                 <span>Our Doctors</span>
-              </div>
+              </motion.div>
 
               {/* Headline */}
               <h2 className="text-3xl sm:text-4xl lg:text-[2.5rem] font-bold text-white leading-[1.2] tracking-tight">
@@ -1512,7 +2012,9 @@ export default function App() {
 
               {/* Button */}
               <div className="pt-2">
-                <button
+                <motion.button
+                  whileHover={{ scale: 1.05, y: -2 }}
+                  whileTap={{ scale: 0.95 }}
                   onClick={() => {
                     const appointmentEl = document.getElementById('appointment');
                     if (appointmentEl) appointmentEl.scrollIntoView({ behavior: 'smooth' });
@@ -1523,10 +2025,10 @@ export default function App() {
                   <div className="w-7 h-7 rounded-full bg-[#1d70f5] text-white flex items-center justify-center transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                     <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
                   </div>
-                </button>
+                </motion.button>
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
       </section>
 
@@ -1536,7 +2038,13 @@ export default function App() {
       <footer className="bg-[#141f2d] text-slate-300 pt-16 lg:pt-24 pb-12 px-6 lg:px-12 relative overflow-hidden">
         <div className="max-w-7xl mx-auto relative z-10">
           {/* Top 4-Column Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12 mb-16 lg:mb-20">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.5 }}
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12 mb-16 lg:mb-20"
+          >
             {/* Column 1: Brand & Opening Hours */}
             <div className="space-y-6">
               <div className="flex items-center gap-2.5">
@@ -1587,7 +2095,7 @@ export default function App() {
                 <li><a href="#departments" className="hover:text-white transition-colors">Orthopedics</a></li>
               </ul>
             </div>
-          </div>
+          </motion.div>
 
           {/* Faint Background Watermark "HOSPIC" */}
           <div className="text-center select-none pointer-events-none my-6 opacity-[0.07] text-[#56749d]">
@@ -1597,14 +2105,20 @@ export default function App() {
           </div>
 
           {/* Bottom Floating White Card Strip */}
-          <div className="bg-white text-slate-700 py-4 px-6 sm:px-8 rounded-2xl flex flex-col sm:flex-row justify-between items-center gap-3 text-xs font-medium border border-slate-200 shadow-md">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="bg-white text-slate-700 py-4 px-6 sm:px-8 rounded-2xl flex flex-col sm:flex-row justify-between items-center gap-3 text-xs font-medium border border-slate-200 shadow-md"
+          >
             <div>
               ©2026, All Rights Reserved by <span className="text-[#1d70f5] font-semibold">Hospic</span>
             </div>
             <div className="text-slate-500">
-              Design by Tempbix - Powered by Framer
+              Design by Tempbix
             </div>
-          </div>
+          </motion.div>
         </div>
       </footer>
 
