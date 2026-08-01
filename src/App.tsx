@@ -51,30 +51,30 @@ const TypewriterText = ({
 };
 
 // Image assets imported from generated assets
-import heroDoctorBg from './assets/images/hero_doctor_bg_1785404296988.jpg';
-import aboutDoctorConsult from './assets/images/about_doctor_consult_1785404313297.jpg';
-import aboutScrubsTablet from './assets/images/about_scrubs_tablet_1785404329237.jpg';
-import miniDoctorAvatar from './assets/images/mini_doctor_portrait_1785404343005.jpg';
-import serviceEmergency from './assets/images/service_emergency_1785404559742.jpg';
-import serviceMedicine from './assets/images/service_medicine_1785404572406.jpg';
-import serviceWomen from './assets/images/service_women_1785404584376.jpg';
-import serviceDiagnostic from './assets/images/service_diagnostic_1785404596535.jpg';
-import whyChooseUsBanner from './assets/images/why_choose_us_banner_1785404773281.jpg';
-import deptCardiology from './assets/images/dept_cardiology_1785404925531.jpg';
-import deptNeurology from './assets/images/dept_neurology_1785404939288.jpg';
-import deptRadiology from './assets/images/dept_radiology_1785404954124.jpg';
-import deptOrthopedics from './assets/images/dept_orthopedics_1785404966468.jpg';
-import avatarBrian from './assets/images/avatar_brian_1785405251417.jpg';
-import avatarMelissa from './assets/images/avatar_melissa_1785405268195.jpg';
-import avatarDaniel from './assets/images/avatar_daniel_1785405283815.jpg';
-import avatarSophie from './assets/images/avatar_sophie_1785405300979.jpg';
-import docDavidAnderson from './assets/images/doc_david_anderson_1785405453491.jpg';
-import docCharlesMorgan from './assets/images/doc_charles_morgan_1785405466473.jpg';
-import docMarkSullivan from './assets/images/doc_mark_sullivan_1785405477852.jpg';
-import docStevenClark from './assets/images/doc_steven_clark_1785405489174.jpg';
-import docKevinTurner from './assets/images/doc_kevin_turner_1785405506429.jpg';
-import docAlexRivera from './assets/images/doc_alex_rivera_1785405517537.jpg';
-import ctaDoctorBanner from './assets/images/cta_doctor_banner_1785405728131.jpg';
+import heroDoctorBg from './hero_doctor_bg_1785404296988.jpg';
+import aboutDoctorConsult from './about_doctor_consult_1785404313297.jpg';
+import aboutScrubsTablet from './about_scrubs_tablet_1785404329237.jpg';
+import miniDoctorAvatar from './mini_doctor_portrait_1785404343005.jpg';
+import serviceEmergency from './service_emergency_1785404559742.jpg';
+import serviceMedicine from './service_medicine_1785404572406.jpg';
+import serviceWomen from './service_women_1785404584376.jpg';
+import serviceDiagnostic from './service_diagnostic_1785404596535.jpg';
+import whyChooseUsBanner from './why_choose_us_banner_1785404773281.jpg';
+import deptCardiology from './dept_cardiology_1785404925531.jpg';
+import deptNeurology from './dept_neurology_1785404939288.jpg';
+import deptRadiology from './dept_radiology_1785404954124.jpg';
+import deptOrthopedics from './dept_orthopedics_1785404966468.jpg';
+import avatarBrian from './avatar_brian_1785405251417.jpg';
+import avatarMelissa from './avatar_melissa_1785405268195.jpg';
+import avatarDaniel from './avatar_daniel_1785405283815.jpg';
+import avatarSophie from './avatar_sophie_1785405300979.jpg';
+import docDavidAnderson from './doc_david_anderson_1785405453491.jpg';
+import docCharlesMorgan from './doc_charles_morgan_1785405466473.jpg';
+import docMarkSullivan from './doc_mark_sullivan_1785405477852.jpg';
+import docStevenClark from './doc_steven_clark_1785405489174.jpg';
+import docKevinTurner from './doc_kevin_turner_1785405506429.jpg';
+import docAlexRivera from './doc_alex_rivera_1785405517537.jpg';
+import ctaDoctorBanner from './cta_doctor_banner_1785405728131.jpg';
 
 // Custom Hospic Logo Icon matching screenshot 1
 const HospicLogoIcon = () => (
