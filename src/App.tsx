@@ -50,32 +50,6 @@ const TypewriterText = ({
   );
 };
 
-// Image assets imported from generated assets
-import heroDoctorBg from './hero_doctor_bg_1785404296988.jpg';
-import aboutDoctorConsult from './about_doctor_consult_1785404313297.jpg';
-import aboutScrubsTablet from './about_scrubs_tablet_1785404329237.jpg';
-import miniDoctorAvatar from './mini_doctor_portrait_1785404343005.jpg';
-import serviceEmergency from './service_emergency_1785404559742.jpg';
-import serviceMedicine from './service_medicine_1785404572406.jpg';
-import serviceWomen from './service_women_1785404584376.jpg';
-import serviceDiagnostic from './service_diagnostic_1785404596535.jpg';
-import whyChooseUsBanner from './why_choose_us_banner_1785404773281.jpg';
-import deptCardiology from './dept_cardiology_1785404925531.jpg';
-import deptNeurology from './dept_neurology_1785404939288.jpg';
-import deptRadiology from './dept_radiology_1785404954124.jpg';
-import deptOrthopedics from './dept_orthopedics_1785404966468.jpg';
-import avatarBrian from './avatar_brian_1785405251417.jpg';
-import avatarMelissa from './avatar_melissa_1785405268195.jpg';
-import avatarDaniel from './avatar_daniel_1785405283815.jpg';
-import avatarSophie from './avatar_sophie_1785405300979.jpg';
-import docDavidAnderson from './doc_david_anderson_1785405453491.jpg';
-import docCharlesMorgan from './doc_charles_morgan_1785405466473.jpg';
-import docMarkSullivan from './doc_mark_sullivan_1785405477852.jpg';
-import docStevenClark from './doc_steven_clark_1785405489174.jpg';
-import docKevinTurner from './doc_kevin_turner_1785405506429.jpg';
-import docAlexRivera from './doc_alex_rivera_1785405517537.jpg';
-import ctaDoctorBanner from './cta_doctor_banner_1785405728131.jpg';
-
 // Custom Hospic Logo Icon matching screenshot 1
 const HospicLogoIcon = () => (
   <svg width="34" height="34" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -220,7 +194,7 @@ export default function App() {
       bio: "Board-certified cardiologist with over 15 years of experience providing exceptional patient-centered care.",
       phone: "+1 (212) 555-0189",
       address: "123 Healthcare Avenue New York",
-      image: docDavidAnderson
+      image: "/doc_david_anderson_1785405453491.jpg"
     },
     {
       id: 2,
@@ -229,7 +203,7 @@ export default function App() {
       bio: "Board-certified Pediatrician with over 10 years of experience providing comprehensive child wellness care.",
       phone: "+1 (212) 444-0189",
       address: "123 Healthcare Avenue New York",
-      image: docCharlesMorgan
+      image: "/doc_charles_morgan_1785405466473.jpg"
     },
     {
       id: 3,
@@ -238,7 +212,7 @@ export default function App() {
       bio: "Board-certified Orthopedic surgeon with over 16 years of experience providing advanced joint treatment.",
       phone: "+1 (212) 222-0189",
       address: "123 Healthcare Avenue New York",
-      image: docMarkSullivan
+      image: "/doc_mark_sullivan_1785405477852.jpg"
     },
     {
       id: 4,
@@ -247,7 +221,7 @@ export default function App() {
       bio: "Board-certified Specialist with over 18 years of experience providing internal medicine & diagnostic precision.",
       phone: "+1 (212) 888-0189",
       address: "123 Healthcare Avenue New York",
-      image: docStevenClark
+      image: "/doc_steven_clark_1785405489174.jpg"
     },
     {
       id: 5,
@@ -256,7 +230,7 @@ export default function App() {
       bio: "Board-certified Pediatric specialist with over 12 years of experience in early growth & wellness care.",
       phone: "+1 (212) 777-0189",
       address: "123 Healthcare Avenue New York",
-      image: docKevinTurner
+      image: "/doc_kevin_turner_1785405506429.jpg"
     },
     {
       id: 6,
@@ -265,7 +239,7 @@ export default function App() {
       bio: "Board-certified Specialist with over 14 years of experience in sports medicine & physical rehabilitation.",
       phone: "+1 (212) 333-0189",
       address: "123 Healthcare Avenue New York",
-      image: docAlexRivera
+      image: "/doc_alex_rivera_1785405517537.jpg"
     }
   ];
 
@@ -278,7 +252,7 @@ export default function App() {
         {/* Background Image with Gradient Overlay */}
         <div className="absolute inset-0 z-0">
           <img
-            src={heroDoctorBg}
+            src="/hero_doctor_bg_1785404296988.jpg"
             alt="Doctor assisting senior patient"
             referrerPolicy="no-referrer"
             className="w-full h-full object-cover object-center lg:object-[85%_30%]"
@@ -493,7 +467,7 @@ export default function App() {
             className="bg-white/15 backdrop-blur-md border border-white/20 p-3.5 rounded-2xl flex items-center gap-4 shadow-2xl text-white max-w-xs cursor-pointer"
           >
             <img
-              src={miniDoctorAvatar}
+              src="/mini_doctor_portrait_1785404343005.jpg"
               alt="Doctor portrait"
               referrerPolicy="no-referrer"
               className="w-14 h-14 rounded-xl object-cover border border-white/20 shadow-md"
@@ -575,7 +549,7 @@ export default function App() {
               className="md:col-span-4 rounded-3xl overflow-hidden shadow-sm aspect-[4/5] min-h-[380px] sm:min-h-[440px] relative group bg-slate-200 transition-all duration-300 cursor-pointer"
             >
               <img
-                src={aboutDoctorConsult}
+                src="/about_doctor_consult_1785404313297.jpg"
                 alt="Doctor talking to patient with tablet"
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
@@ -592,7 +566,7 @@ export default function App() {
               className="md:col-span-4 rounded-3xl overflow-hidden shadow-sm aspect-[4/5] min-h-[380px] sm:min-h-[440px] relative group bg-slate-200 transition-all duration-300 cursor-pointer"
             >
               <img
-                src={aboutScrubsTablet}
+                src="/about_scrubs_tablet_1785404329237.jpg"
                 alt="Doctor in scrubs showing tablet to patient"
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
@@ -717,7 +691,7 @@ export default function App() {
               className="rounded-[22px] overflow-hidden aspect-square shadow-2xs bg-slate-100 cursor-pointer"
             >
               <img
-                src={deptCardiology}
+                src="/dept_cardiology_1785404925531.jpg"
                 alt="Doctor listening to patient heart"
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
@@ -758,7 +732,7 @@ export default function App() {
               className="rounded-[22px] overflow-hidden aspect-square shadow-2xs bg-slate-100 cursor-pointer"
             >
               <img
-                src={deptNeurology}
+                src="/dept_neurology_1785404939288.jpg"
                 alt="Neurologist inspecting brain MRI scan"
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
@@ -799,7 +773,7 @@ export default function App() {
               className="rounded-[22px] overflow-hidden aspect-square shadow-2xs bg-slate-100 cursor-pointer"
             >
               <img
-                src={deptRadiology}
+                src="/dept_radiology_1785404954124.jpg"
                 alt="Patient undergoing MRI scanner procedure"
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
@@ -840,7 +814,7 @@ export default function App() {
               className="rounded-[22px] overflow-hidden aspect-square shadow-2xs bg-slate-100 cursor-pointer"
             >
               <img
-                src={deptOrthopedics}
+                src="/dept_orthopedics_1785404966468.jpg"
                 alt="Orthopedic doctor examining knee joint"
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
@@ -943,7 +917,7 @@ export default function App() {
               </div>
               <div className="w-full sm:w-[48%] aspect-[4/3] rounded-[18px] overflow-hidden bg-slate-100 flex-shrink-0">
                 <img
-                  src={serviceEmergency}
+                  src="/service_emergency_1785404559742.jpg"
                   alt="Emergency care team"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
@@ -971,7 +945,7 @@ export default function App() {
               </div>
               <div className="w-full sm:w-[48%] aspect-[4/3] rounded-[18px] overflow-hidden bg-slate-100 flex-shrink-0">
                 <img
-                  src={serviceMedicine}
+                  src="/service_medicine_1785404572406.jpg"
                   alt="General medicine care"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
@@ -999,7 +973,7 @@ export default function App() {
               </div>
               <div className="w-full sm:w-[48%] aspect-[4/3] rounded-[18px] overflow-hidden bg-slate-100 flex-shrink-0">
                 <img
-                  src={serviceWomen}
+                  src="/service_women_1785404584376.jpg"
                   alt="Women's health specialist team"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
@@ -1027,7 +1001,7 @@ export default function App() {
               </div>
               <div className="w-full sm:w-[48%] aspect-[4/3] rounded-[18px] overflow-hidden bg-slate-100 flex-shrink-0">
                 <img
-                  src={serviceDiagnostic}
+                  src="/service_diagnostic_1785404596535.jpg"
                   alt="Diagnostic imaging radiology"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
@@ -1201,7 +1175,7 @@ export default function App() {
             className="max-w-6xl mx-auto rounded-[24px] overflow-hidden shadow-sm bg-slate-200 border border-slate-200/80 aspect-[16/8] sm:aspect-[21/9] lg:aspect-[2.4/1]"
           >
             <img
-              src={whyChooseUsBanner}
+              src="/why_choose_us_banner_1785404773281.jpg"
               alt="Doctor assisting elderly patient in wheelchair"
               referrerPolicy="no-referrer"
               className="w-full h-full object-cover object-center"
@@ -1406,7 +1380,7 @@ export default function App() {
 
               <div className="flex items-center gap-3.5 pt-6 mt-auto">
                 <img
-                  src={avatarBrian}
+                  src="/avatar_brian_1785405251417.jpg"
                   alt="Brian Foster"
                   referrerPolicy="no-referrer"
                   className="w-10 h-10 rounded-full object-cover border border-slate-300/60"
@@ -1437,7 +1411,7 @@ export default function App() {
 
               <div className="flex items-center gap-3.5 pt-6 mt-auto">
                 <img
-                  src={avatarMelissa}
+                  src="/avatar_melissa_1785405268195.jpg"
                   alt="Melissa Grant"
                   referrerPolicy="no-referrer"
                   className="w-10 h-10 rounded-full object-cover border border-slate-300/60"
@@ -1469,7 +1443,7 @@ export default function App() {
                 playsInline
                 controls={false}
                 className="w-full h-full object-cover pointer-events-none rounded-[22px]"
-                poster={deptNeurology}
+                poster="/dept_neurology_1785404939288.jpg"
               >
                 <source src="https://assets.mixkit.co/videos/preview/mixkit-doctor-explaining-something-to-his-patient-42774-large.mp4" type="video/mp4" />
               </video>
@@ -1492,7 +1466,7 @@ export default function App() {
                 playsInline
                 controls={false}
                 className="w-full h-full object-cover pointer-events-none rounded-[22px]"
-                poster={whyChooseUsBanner}
+                poster="/why_choose_us_banner_1785404773281.jpg"
               >
                 <source src="https://assets.mixkit.co/videos/preview/mixkit-physiotherapist-helping-a-patient-do-exercises-42767-large.mp4" type="video/mp4" />
               </video>
@@ -1513,7 +1487,7 @@ export default function App() {
 
               <div className="flex items-center gap-3.5 pt-6 mt-auto">
                 <img
-                  src={avatarDaniel}
+                  src="/avatar_daniel_1785405283815.jpg"
                   alt="Daniel Reyes"
                   referrerPolicy="no-referrer"
                   className="w-10 h-10 rounded-full object-cover border border-slate-300/60"
@@ -1544,7 +1518,7 @@ export default function App() {
 
               <div className="flex items-center gap-3.5 pt-6 mt-auto">
                 <img
-                  src={avatarSophie}
+                  src="/avatar_sophie_1785405300979.jpg"
                   alt="Sophie Tran"
                   referrerPolicy="no-referrer"
                   className="w-10 h-10 rounded-full object-cover border border-slate-300/60"
@@ -1985,7 +1959,7 @@ export default function App() {
             {/* Background Image on Right */}
             <div className="absolute right-0 top-0 bottom-0 w-full lg:w-3/5 pointer-events-none opacity-40 lg:opacity-100">
               <img
-                src={ctaDoctorBanner}
+                src="/cta_doctor_banner_1785405728131.jpg"
                 alt="Doctor with patient"
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover object-center"
